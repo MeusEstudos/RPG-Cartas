@@ -198,6 +198,9 @@ body[data-tela='inicio'] .cena__mapa { filter: brightness(.55) saturate(1.25); t
 .vitrine .carta:nth-child(4) { transform: translate(22%, -42%) rotateY(-16deg) rotateZ(8deg); z-index: 2; }
 .vitrine:hover .carta:nth-child(1) { transform: translate(-150%, -46%) rotateY(10deg) rotateZ(-10deg); }
 .vitrine:hover .carta:nth-child(4) { transform: translate(48%, -42%) rotateY(-10deg) rotateZ(10deg); }
+.nota-dados { margin-top: 18px; max-width: 620px; font: 400 12.5px/1.5 var(--mono); color: var(--texto-2); border-left: 2px solid var(--linha-forte); padding-left: 10px; }
+.link { background: none; border: 0; padding: 0; color: var(--destaque); text-decoration: underline; font: inherit; cursor: pointer; }
+code { font-family: var(--mono); font-size: .9em; color: var(--destaque); }
 .campo-nome { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; max-width: 420px; }
 .campo-nome span { font: 600 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--texto-2); }
 .entrada { min-height: 48px; border-radius: 10px; border: 1px solid var(--linha-forte); background: rgba(3, 6, 12, .7); padding: 0 14px; font: 500 16px var(--mono); color: var(--texto); }

@@ -140,6 +140,7 @@ $('#operador').onclick = () => {
     <p class="rotulo" style="margin-top:22px">sistema</p>
     <div class="acoes">
       <button type="button" class="botao botao--fantasma botao--mini" id="op-ajuda">Como jogar</button>
+      <button type="button" class="botao botao--fantasma botao--mini" id="op-dados">Onde meus dados ficam</button>
       <button type="button" class="botao botao--perigo botao--mini" id="op-zerar">Apagar todo o progresso</button>
     </div>
     <div class="modal__acoes"><button type="button" class="botao botao--cheio" id="op-ok">Salvar</button></div>`, { classe: 'modal--pequeno' })
@@ -147,6 +148,7 @@ $('#operador').onclick = () => {
   $('#op-foto', dlg).onchange = async e => { const f = e.target.files[0]; if (!f) return; fechar(); await trocarFoto(f) }
   const tirar = $('#op-tirar', dlg); if (tirar) tirar.onclick = async () => { await apagarFoto(); foto = ''; fechar(); desenharHud(); rotear() }
   $('#op-ajuda', dlg).onclick = () => { fechar(); comoJogar() }
+  $('#op-dados', dlg).onclick = () => { fechar(); ondeDados() }
   $('#op-zerar', dlg).onclick = () => {
     if (!confirm('Apagar campanha, moedas e desbloqueios deste aparelho?')) return
     zerarTudo(); fechar(); location.hash = '#/inicio'; desenharHud(); rotear()
@@ -159,6 +161,20 @@ async function trocarFoto (arquivo) {
     const url = await recortarFoto(arquivo)
     if (url) { await salvarFoto(url); foto = url; desenharHud(); rotear(); avisar('Foto do operador atualizada.') }
   } catch { avisar('Não foi possível abrir essa imagem.') }
+}
+
+const HTML_DADOS = `
+    <p class="modal__texto">Tudo o que você cadastra fica <b>somente neste aparelho, neste navegador</b>. O jogo não tem servidor, conta ou login, e nada é enviado pela internet.</p>
+    <ul class="modal__texto" style="padding-left:1.2em;display:grid;gap:6px">
+      <li><b>localStorage</b> (chave <code>rpg-cartas:v2</code>): nome do operador, campanha em andamento (squad, frente, fichas, histórico), moedas, desbloqueios e tema.</li>
+      <li><b>IndexedDB</b> (banco <code>rpg-cartas</code>, loja <code>midia</code>): a foto do operador, já recortada. Se o IndexedDB não estiver disponível, ela vai para o localStorage (<code>rpg-cartas:foto</code>).</li>
+      <li><b>Cache do service worker</b> (<code>rpg-cartas-v3</code>): só os arquivos do jogo, para funcionar offline. Nenhum dado seu.</li>
+      <li>O certificado em PNG só é salvo onde você escolher ao baixar.</li>
+    </ul>
+    <p class="modal__texto"><b>Para apagar:</b> use "Remover foto" e "Apagar todo o progresso" no botão do operador (canto superior direito), ou limpe os dados do site nas configurações do navegador. Trocar de navegador ou aparelho não leva os dados junto, e o modo anônimo apaga tudo ao fechar.</p>`
+
+function ondeDados () {
+  abrirModal(`<p class="rotulo">privacidade</p><h2 class="modal__titulo">Onde seus dados ficam</h2>${HTML_DADOS}`, { classe: 'modal--pequeno' })
 }
 
 function comoJogar () {
@@ -174,7 +190,7 @@ function comoJogar () {
       <li><b>Moedas de Conhecimento:</b> ganhe por vencer, por eficiência, por não usar hot-swap e por estrear cartas. Gaste na Taberna com registros do Mestre, lendas e temas.</li>
       <li><b>Patente final:</b> depende das fichas que sobrarem. 3 fichas: Arquiteto(a) Principal.</li>
     </ol>
-    <p class="modal__texto">Tudo fica salvo neste aparelho e funciona sem internet depois do primeiro acesso.</p>`, { classe: 'modal--pequeno' })
+    <p class="modal__texto">Tudo fica salvo só neste aparelho (localStorage e IndexedDB do navegador) e funciona sem internet depois do primeiro acesso. <button type="button" class="botao botao--fantasma botao--mini" data-dados>Onde meus dados ficam</button></p>`, { classe: 'modal--pequeno' })
 }
 
 /* ---------------- Rotas ---------------- */
@@ -221,6 +237,7 @@ function inicio () {
         <a class="botao botao--fantasma botao--mini" href="#/guia">Guia de Campo</a>
         <label class="botao botao--fantasma botao--mini">${foto ? 'Trocar foto' : 'Foto do operador'}<input type="file" accept="image/*" id="foto" hidden></label>
       </div>
+      <p class="nota-dados">🔒 Nome, foto e progresso ficam salvos só neste aparelho (localStorage e IndexedDB do navegador). Nada é enviado a servidores. <button type="button" class="link" data-dados>Saiba onde e como apagar</button></p>
     </div>
     <div class="vitrine" aria-hidden="true">${vitrine}</div>
   </section>`
@@ -749,12 +766,21 @@ function arquivo () {
     ${hist ? `<div class="secao"><h2>Log da campanha atual</h2><div class="painel"><ul class="moedas-lista">${hist}</ul></div></div>` : ''}
     <div class="secao"><h2>Registros do Mestre</h2>
       ${regs.length ? `<div class="lista-aprendizado">${regs.map(r => `<article><p class="rotulo">incidente real</p><h3>${esc(r.titulo)}</h3><p style="margin:0">${esc(r.texto)}</p></article>`).join('')}</div>` : '<p class="trancado">Nenhum registro desbloqueado. Visite a Taberna com Moedas de Conhecimento.</p>'}</div>
+    <div class="secao"><h2>Seus dados</h2><div class="painel">${HTML_DADOS}<div class="acoes"><button type="button" class="botao botao--perigo botao--mini" id="arq-zerar">Apagar todo o progresso</button></div></div></div>
     ${d.concluidas.length ? `<div class="secao"><h2>Campanhas concluídas</h2><div class="painel"><ul class="moedas-lista">${d.concluidas.map(x => `<li><span>${new Date(x.data).toLocaleDateString('pt-BR')} · ${esc(x.nome)} · ${esc(x.patente)}</span><b>${x.fichas} fichas</b></li>`).join('')}</ul></div>
       <div class="acoes" style="margin-top:12px"><a class="botao botao--fantasma" href="#/certificado">Ver último certificado</a></div></div>` : ''}
   </section>`
 }
 
 /* ---------------- Epílogo, certificado, downtime ---------------- */
+document.addEventListener('click', async e => {
+  if (e.target.closest('[data-dados]')) { e.preventDefault(); $$('dialog[open]').forEach(d => d.close()); ondeDados() }
+  if (e.target.closest('#arq-zerar')) {
+    if (!confirm('Apagar campanha, moedas, desbloqueios e a foto deste aparelho? Não dá para desfazer.')) return
+    zerarTudo(); await apagarFoto(); foto = ''; avisar('Dados apagados deste aparelho.'); ir('inicio')
+  }
+})
+
 function epilogo () {
   const c = camp()
   if (!c || c.fim !== 'vitoria') return ir(c ? 'mapa' : 'inicio')

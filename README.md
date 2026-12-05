@@ -20,6 +20,22 @@ RPG de cartas **cyberpunk, educativo e single-player** sobre engenharia de softw
 
 O balanceamento foi verificado com um solucionador: squads planejados cobrindo as duas necessidades principais de cada frente sempre têm um caminho de vitória; squads aleatórios quase nunca têm.
 
+## Onde os dados ficam (privacidade)
+
+O jogo não tem servidor, conta nem login: **tudo o que você cadastra fica só no seu aparelho, no navegador que você usa**, e nada é enviado pela internet.
+
+| O quê | Onde | Chave |
+| :--- | :--- | :--- |
+| Nome do operador, campanha (squad, frente, fichas, histórico), moedas, desbloqueios e tema | `localStorage` | `rpg-cartas:v2` |
+| Foto do operador (já recortada) | `IndexedDB` (banco `rpg-cartas`, loja `midia`); se indisponível, `localStorage` | `foto` / `rpg-cartas:foto` |
+| Arquivos do jogo para uso offline (nenhum dado pessoal) | Cache do service worker | `rpg-cartas-v3` |
+
+O certificado em PNG só é salvo onde você escolher ao baixar.
+
+**Como apagar:** no app, use o botão do operador (canto superior direito) → "Remover foto" e "Apagar todo o progresso", ou a seção *Seus dados* no Arquivo. Também dá para limpar os dados do site nas configurações do navegador. Os dados não acompanham você para outro navegador ou aparelho, e o modo anônimo descarta tudo ao fechar.
+
+No app, essa explicação aparece na tela inicial, no botão do operador ("Onde meus dados ficam"), no "Como jogar" e no Arquivo.
+
 ## Instalar como app
 
 - **Android / Chrome / Edge:** menu do navegador → "Instalar app".
@@ -42,7 +58,7 @@ python3 -m http.server 8000
 ```
 index.html            página única, meta tags OG/Twitter, ícones
 manifest.json         manifesto do PWA (caminhos relativos)
-sw.js                 service worker (cache offline, versão rpg-cartas-v2)
+sw.js                 service worker (cache offline, versão rpg-cartas-v3)
 css/estilo.css        interface cyberpunk (variáveis --neon-cyan, --neon-purple, --neon-amber, --bg-dark)
 js/app.js             telas e fluxo (início, draft, mapa, frente, taberna, guia, arquivo, epílogo, certificado)
 js/campanha.js        motor: resolução, cobertura do squad, moedas, patentes, avaliação
