@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RPG das Linguagens de Programação · Arte &amp; Tecnologia</title>
+  <meta name="description" content="RPG de cartas educativo e offline em que linguagens de programação são personagens e as batalhas são problemas reais de engenharia: picos de tráfego, vazamentos de memória, ataques de injeção e sistemas legados.">
+  <meta name="theme-color" content="#07080c">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://meusestudos.github.io/RPG-Cartas/">
+
+  <!-- Compartilhamento (Open Graph / WhatsApp / LinkedIn / Discord) -->
+  <meta property="og:title" content="RPG das Linguagens de Programação">
+  <meta property="og:description" content="Linguagens viram personagens e as batalhas são problemas reais de engenharia. Aprender. Entender. Resolver. Um jogo de cartas educativo, offline, da Arte & Tecnologia.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Arte & Tecnologia">
+  <meta property="og:url" content="https://meusestudos.github.io/RPG-Cartas/">
+  <meta property="og:image" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RPG das Linguagens de Programação: cartas de Python, JavaScript e Rust sobre fundo noturno com um & de partículas de luz.">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RPG das Linguagens de Programação">
+  <meta name="twitter:description" content="Linguagens viram personagens e as batalhas são problemas reais de engenharia. Um jogo de cartas educativo e offline.">
+  <meta name="twitter:image" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=1">
+  <meta name="twitter:image:alt" content="RPG das Linguagens de Programação: cartas de linguagens sobre fundo noturno com um & de partículas de luz.">
+
+  <!-- Ícones -->
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" href="./assets/icones/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icones/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./assets/icones/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="./assets/icones/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- PWA no iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RPG Linguagens">
+
+  <link rel="preload" href="./fontes/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fontes/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/estilo.css">
+  <link rel="modulepreload" href="./js/app.js">
+</head>
+<body>
+  <a class="pular" href="#palco">Pular para o conteúdo</a>
+  <div class="ruido" aria-hidden="true"></div>
+
+  <header class="topo">
+    <a class="marca" href="#/inicio" aria-label="RPG das Linguagens, voltar ao início">
+      <span class="marca__a">rpg</span><span class="marca__e">&amp;</span><span class="marca__t">lp</span>
+    </a>
+    <nav class="menu" aria-label="Seções do jogo">
+      <a href="#/missoes" data-rota="missoes" data-n="02"><span class="menu__ico" aria-hidden="true">⚔</span><span>Missões</span></a>
+      <a href="#/cartas" data-rota="cartas" data-n="03"><span class="menu__ico" aria-hidden="true">▤</span><span>Cartas</span></a>
+      <a href="#/diario" data-rota="diario" data-n="04"><span class="menu__ico" aria-hidden="true">✎</span><span>Diário</span></a>
+      <a href="#/perfil" data-rota="perfil" data-n="01" class="menu__perfil" data-perfil-mini><span>Perfil</span></a>
+    </nav>
+  </header>
+
+  <main id="palco" tabindex="-1">
+    <noscript><p class="noscript">Este jogo precisa de JavaScript ativado para funcionar.</p></noscript>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
