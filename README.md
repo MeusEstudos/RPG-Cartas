@@ -1,76 +1,68 @@
-# RPG das Linguagens de Programação
+# Protocolo Produção: Arquitetos do Caos
 
-Um RPG de cartas educativo, para adultos, em que **linguagens de programação são personagens** e **as batalhas são problemas reais de engenharia**: pico de tráfego na Black Friday, consulta N+1, vazamento de memória em produção, SQL injection, monólito legado, race condition no checkout, deploy na sexta às 18h.
+RPG de cartas **cyberpunk, educativo e single-player** sobre engenharia de software real. Você monta um *Squad de Engenharia* com 12 das 48 cartas (linguagens, frameworks, infraestrutura e práticas) e, guiado por um **Mestre narrador**, precisa manter o sistema no ar ao longo de **6 Frentes de Batalha**: do MVP de 48 horas ao ecossistema global.
 
-É um PWA 100% offline, pensado primeiro para o celular e confortável no computador. A identidade visual e o universo vêm do portal [Arte & Tecnologia](https://arte-tecnologia.github.io/_/) (seção 05 · Experiências em desenvolvimento).
+É um **PWA 100% offline**, que funciona no celular e no computador e pode ser instalado como app.
 
 **Jogar:** https://meusestudos.github.io/RPG-Cartas/
 
 ![Thumbnail do jogo](assets/thumbnail.jpg)
 
-## A proposta educativa
+## Regras da campanha
 
-Toda jogada ensina alguma coisa:
+- **Draft único:** escolha 12 das 48 cartas. Ao longo das 6 frentes, todas as 12 precisam entrar em campo pelo menos uma vez (4 cartas por frente; cartas podem repetir entre frentes). O jogo bloqueia uma formação que tornaria isso impossível.
+- **Névoa de Produção:** nenhuma previsão antes do deploy. Você lê o cenário, consulta o **Guia Técnico de Campo** (papel real, quando vence, quando perde, sinergias) e decide.
+- **Resolução por consequência:** o Mestre executa o sistema em produção num console de logs. Requisitos não cobertos, armadilhas (por exemplo, GC pause no hardware médico, ponto flutuante no núcleo bancário) e cartas ociosas derrubam a estabilidade; sinergias e redundância ajudam. Abaixo do mínimo ocorre **Degradação Crítica**, explicada tecnicamente.
+- **Hot-Swap:** 3 fichas para a campanha inteira. Cada uma troca 1 carta em campo por outra da reserva do squad e reexecuta o deploy. Falhar sem fichas é **Downtime Total**.
+- **Moedas de Conhecimento:** por vencer, por eficiência (estabilidade ≥ 80%), por não usar hot-swap e por estrear cartas, mais bônus de cobertura total no fim. Na **Cyber-Taberna** (Taverna 404 e Bar do Ponto e Vírgula, depois das frentes 2 e 4) elas desbloqueiam registros do Mestre sobre incidentes reais, lendas fora do baralho (C#, C++, PHP, Rust) e temas do HUD.
+- **Epílogo e patente** conforme as fichas restantes: Arquiteto(a) Principal (3), Engenheiro(a) de Guerra (1–2) ou Sobrevivente das Trincheiras (0).
+- **Mapa de Aprendizado** de cada frente e **certificado ilustrativo** (conquistas, patente, habilidades inatas, pontos a melhorar) com download em PNG e impressão/PDF.
 
-- **Cada carta é uma linguagem ou prática real** (Python, JavaScript, TypeScript, Java, C#, C++, PHP, SQL, Go, Rust, Kotlin, C, Elixir, Bash, testes, cache, code review, profiler, CI/CD, Docker...). A ficha traz paradigma, pontos fortes, limitações, um trecho de código e casos reais de uso.
-- **Cada turno é uma situação real.** A ameaça descreve o problema (por exemplo, "50 mil conexões simultâneas") e pede certos domínios técnicos (concorrência, I/O assíncrono, banco de dados, tipagem, segurança...).
-- **Escolher a ferramenta certa vence.** Se a carta é forte no domínio pedido, a jogada é *ideal* (impacto ×2). Se é uma fraqueza dela, rende metade. Logo depois, o jogo explica **por que aquilo funcionou ou falhou no mundo real**.
-- **Diário de aprendizado.** Conceitos (Dívida Técnica, Memory Leak, Race Condition, Cache Hit, idempotência, índices, deploy canário...), situações enfrentadas e linguagens ficam registrados para revisão.
-- **Resumo pós-batalha** com precisão técnica, situações enfrentadas, lições e suas melhores decisões.
+O balanceamento foi verificado com um solucionador: squads planejados cobrindo as duas necessidades principais de cada frente sempre têm um caminho de vitória; squads aleatórios quase nunca têm.
 
-## Como jogar
+## Instalar como app
 
-1. Informe seu nome e, se quiser, envie uma foto. Ela é enquadrada em 4:3 e aparece no retrato de **todas as cartas do seu deck**. Fica salva só no aparelho (IndexedDB).
-2. Escolha uma missão e a dificuldade (Júnior mostra dicas; Pleno e Sênior exigem que você leia a situação e decida).
-3. A cada turno você tem **CPU** (3, crescendo até 5) para jogar cartas. **Cobertura** absorve o dano do turno, **Estabilidade** é a vida do sistema e o **prazo do sprint** limita os turnos.
-4. Vença para liberar novas cartas e a próxima missão. São 10 missões, terminando no Incidente Sev-1 em cascata.
-
-Atalhos no computador: `1`–`8` selecionam cartas, `Enter` joga, `E` encerra o turno, `D` abre a ficha, `Esc` cancela. No celular: toque na carta e em **Jogar** (ou toque duas vezes).
-
-## Instalar como app (PWA)
-
-- **Android / Chrome / Edge:** abra o site e toque em "Instalar app" (no jogo ou no menu do navegador).
+- **Android / Chrome / Edge:** menu do navegador → "Instalar app".
 - **iPhone / iPad (Safari):** Compartilhar → "Adicionar à Tela de Início".
-- **Computador (Chrome/Edge):** ícone de instalar na barra de endereço.
+- **Computador (Chrome / Edge):** ícone de instalar na barra de endereço.
 
-Depois do primeiro acesso, tudo (HTML, CSS, JS, fontes, ícones, imagens) fica em cache pelo service worker e o jogo funciona sem internet. Progresso, deck, diário e histórico ficam no `localStorage`.
+Depois do primeiro acesso, o service worker guarda tudo (HTML, CSS, JS, fontes, retratos, tabuleiro, ícones) e o jogo roda sem internet. Campanha, moedas e desbloqueios ficam no `localStorage`; a foto opcional do operador fica no IndexedDB.
 
 ## Rodar localmente
 
-Não há build nem dependências. Sirva a pasta com qualquer servidor estático (service workers não funcionam via `file://`):
+Sem build e sem dependências. Sirva a pasta com qualquer servidor estático (service workers não funcionam via `file://`):
 
 ```bash
-python3 -m http.server 8080
-# abra http://localhost:8080
+python3 -m http.server 8000
+# abra http://localhost:8000/
 ```
-
-## Publicação no GitHub Pages
-
-O projeto usa apenas caminhos relativos (`./`), então funciona em `https://meusestudos.github.io/RPG-Cartas/`. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-
-Ao publicar uma nova versão, aumente `VERSAO` em `sw.js` para que os jogadores recebam os arquivos novos.
 
 ## Estrutura
 
 ```
-index.html            página única, metatags Open Graph/Twitter
-manifest.json         manifesto do PWA
-sw.js                 service worker (cache offline)
-favicon.ico
-css/estilo.css        identidade visual Arte & Tecnologia + jogo
-js/app.js             telas, navegação e interface da batalha
-js/motor.js           motor de combate (lógica pura, sem DOM)
-js/carta.js           renderização das cartas e fichas
-js/foto.js            recorte da foto do jogador
-js/armazem.js         progresso local e foto (IndexedDB)
-js/campo.js           campo de partículas da abertura
-js/dados/             cartas, missões, conceitos e rótulos
-fontes/               Instrument Serif, Space Grotesk, JetBrains Mono (OFL)
-assets/               ícones, favicon e thumbnail de compartilhamento
+index.html            página única, meta tags OG/Twitter, ícones
+manifest.json         manifesto do PWA (caminhos relativos)
+sw.js                 service worker (cache offline, versão rpg-cartas-v2)
+css/estilo.css        interface cyberpunk (variáveis --neon-cyan, --neon-purple, --neon-amber, --bg-dark)
+js/app.js             telas e fluxo (início, draft, mapa, frente, taberna, guia, arquivo, epílogo, certificado)
+js/campanha.js        motor: resolução, cobertura do squad, moedas, patentes, avaliação
+js/certificado.js     certificado em PNG (canvas)
+js/armazem.js         persistência local
+js/foto.js            recorte da foto do operador
+js/dados/cartas.js    as 48 cartas e o Guia Técnico de Campo, mais as lendas
+js/dados/frentes.js   as 6 frentes: cenários, requisitos, armadilhas, Mapa de Aprendizado
+js/dados/taverna.js   falas da Cyber-Taberna e loja
+assets/personagens/   retratos das cartas (recortados das artes 1–12)
+assets/tabuleiro.jpg  mapa da megacidade
+assets/icones/        favicon e ícones do PWA
+assets/thumbnail.jpg  imagem de compartilhamento (1200×630)
+fontes/               Rajdhani, Space Grotesk, JetBrains Mono (OFL, locais)
 ```
 
-Para criar cartas ou missões, edite `js/dados/cartas.js` e `js/dados/missoes.js`; os comentários no topo de cada arquivo descrevem os campos.
+## Publicação
 
-## Créditos
+O site é estático e roda no GitHub Pages a partir da raiz da branch `main` (Settings → Pages → Deploy from a branch → `main` / `root`). Todos os caminhos são relativos, então funciona em `/RPG-Cartas/`.
 
-Ideia, universo e identidade visual: **Marina Micas Jardim · Arte & Tecnologia**. Fontes sob SIL Open Font License (licenças em `fontes/`).
+## Licença
+
+Código sob a licença MIT (ver `LICENSE`). Fontes sob a SIL Open Font License (arquivos `fontes/OFL-*.txt`).

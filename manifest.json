@@ -1,27 +1,76 @@
 {
-  "name": "RPG das Linguagens de Programação",
-  "short_name": "RPG Linguagens",
-  "description": "RPG de cartas educativo e offline: linguagens de programação viram personagens e as batalhas são problemas reais de engenharia.",
+  "name": "Protocolo Produção: Arquitetos do Caos",
+  "short_name": "Protocolo",
+  "description": "RPG de cartas cyberpunk, educativo e offline: monte um squad de 12 linguagens e ferramentas, enfrente 6 frentes de batalha reais e mantenha o sistema no ar.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "lang": "pt-BR",
   "dir": "ltr",
-  "theme_color": "#07080c",
-  "background_color": "#07080c",
-  "categories": ["education", "games"],
+  "theme_color": "#05070d",
+  "background_color": "#05070d",
+  "categories": [
+    "education",
+    "games"
+  ],
   "icons": [
-    { "src": "./assets/icones/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icones/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icones/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "./assets/icones/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "./assets/icones/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "./assets/icones/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icones/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icones/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icones/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icones/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ],
   "shortcuts": [
-    { "name": "Missões", "url": "./#/missoes", "icons": [{ "src": "./assets/icones/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Diário", "url": "./#/diario", "icons": [{ "src": "./assets/icones/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Mapa da campanha",
+      "url": "./#/mapa",
+      "icons": [
+        {
+          "src": "./assets/icones/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Guia de Campo",
+      "url": "./#/guia",
+      "icons": [
+        {
+          "src": "./assets/icones/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

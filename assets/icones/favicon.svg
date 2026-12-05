@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2fd3ff" stop-opacity=".28"/><stop offset="1" stop-color="#2fd3ff" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="14" fill="#07080c"/><rect width="64" height="64" fill="url(#g)"/>
-  <g transform="translate(32 32) scale(1.0) translate(-32 -32)">
-      <rect x="21" y="12" width="26" height="38" rx="4.5" fill="none" stroke="#ffb547" stroke-width="2" transform="rotate(12 34 31)" opacity=".9"/>
-      <rect x="17" y="13" width="28" height="40" rx="5" fill="#0d0f16" stroke="#7fe8ff" stroke-width="2" transform="rotate(-7 31 33)"/>
-    <path transform="translate(19.72 49.36) scale(0.044 -0.044)" fill="#7fe8ff" d="M223 -9Q162 -9 116.0 17.0Q70 43 44.5 89.0Q19 135 19 196Q19 255 42.5 306.0Q66 357 106.5 394.0Q147 431 198 447Q168 486 168 545Q168 597 191.5 639.0Q215 681 255.5 705.5Q296 730 346 730Q378 730 407.5 719.5Q437 709 456 691Q470 678 466 658L438 512Q435 497 424 497Q412 497 411 514L410 535Q406 618 387.0 652.5Q368 687 325 687Q289 687 260.5 668.0Q232 649 215.0 616.0Q198 583 198 541Q198 482 230 454Q245 456 260 456Q313 456 313 430Q313 406 275 406Q244 406 218 426Q91 387 91 218Q91 126 131.0 74.5Q171 23 241 23Q291 23 331.5 48.0Q372 73 396.0 114.5Q420 156 420 207Q420 285 346 285Q317 285 300.5 273.5Q284 262 284 245Q284 230 294.0 225.0Q304 220 317.0 217.0Q330 214 340.0 206.5Q350 199 350 179Q350 161 337.0 150.5Q324 140 303 140Q276 140 260.0 160.0Q244 180 244 213Q244 250 266.0 277.0Q288 304 325.5 316.0Q363 328 408 320L439 315Q504 305 504 331Q504 343 493.0 348.0Q482 353 468.0 357.5Q454 362 443.0 370.5Q432 379 432 397Q432 414 444.0 425.0Q456 436 478 436Q507 436 523.0 415.5Q539 395 539 361Q539 318 512.0 292.0Q485 266 443 269Q450 246 450 214Q450 150 420.5 99.5Q391 49 340.0 20.0Q289 -9 223 -9Z"/>
-  </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e6ff"/><stop offset="1" stop-color="#b04dff"/></linearGradient>
+    <radialGradient id="f" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#0f2140"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+  </defs>
+  <path d="M32 2.5 58 17.5v29L32 61.5 6 46.5v-29Z" fill="url(#f)" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M24.5 22 14.5 32l10 10M39.5 22l10 10-10 10" fill="none" stroke="#22e6ff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35.5 17.5 28.5 46.5" fill="none" stroke="#ffae2b" stroke-width="4.6" stroke-linecap="round"/>
+</svg>

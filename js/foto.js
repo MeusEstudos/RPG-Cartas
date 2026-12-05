@@ -1,6 +1,6 @@
 /* --------------------------------------------------------------------------
-   Recorte da foto do jogador: arrastar para enquadrar, pinça/roda/slider
-   para aproximar. Exporta um JPEG 4:3 (o mesmo formato do retrato da carta).
+   Recorte da foto do operador: arrastar para enquadrar, pinça/roda/slider
+   para aproximar. Exporta um JPEG 4:3 (usado no HUD e no certificado).
    -------------------------------------------------------------------------- */
 
 const SAIDA_L = 600;
@@ -23,9 +23,9 @@ export async function recortarFoto(arquivo) {
   dlg.setAttribute('aria-labelledby', 'titulo-recorte');
   dlg.innerHTML = `
     <div class="modal__corpo">
-      <p class="rotulo">retrato das suas cartas</p>
+      <p class="rotulo">identidade do operador</p>
       <h2 id="titulo-recorte" class="modal__titulo">Enquadre sua foto</h2>
-      <p class="modal__texto">Arraste para posicionar e use o controle (ou a pinça) para aproximar. É assim que você vai aparecer em todas as cartas do seu deck.</p>
+      <p class="modal__texto">Arraste para posicionar e use o controle (ou a pinça) para aproximar. É assim que você vai aparecer no HUD da sala de comando e no certificado.</p>
       <div class="recorte__janela" tabindex="0" aria-label="Área de enquadramento. Use as setas para mover e + ou - para aproximar.">
         <img class="recorte__img" alt="" draggable="false">
         <span class="recorte__grade" aria-hidden="true"></span>

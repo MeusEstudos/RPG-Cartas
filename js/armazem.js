@@ -1,96 +1,45 @@
 /* --------------------------------------------------------------------------
-   Armazenamento local (offline). Progresso em localStorage; a foto do
-   jogador em IndexedDB (com localStorage como reserva).
+   Armazenamento local (offline). Campanha e preferências em localStorage;
+   a foto do operador em IndexedDB (com localStorage como reserva).
    -------------------------------------------------------------------------- */
-import { colecaoInicial, deckInicial, TAMANHO_DECK, cartaPorId } from './dados/cartas.js';
-
-const CHAVE = 'rpg-cartas:v1';
-const MAX_HISTORICO = 40;
+const CHAVE = 'rpg-cartas:v2';
 
 const padrao = () => ({
-  perfil: { nome: '', criado: Date.now() },
-  config: { dificuldade: 'pleno', tutorialVisto: false, onboarding: false },
-  colecao: [...colecaoInicial],
-  deck: [...deckInicial],
-  missoes: {}, // id -> { vitorias, derrotas, estrelas, melhorPrecisao }
-  diario: [], // chaves de conceitos desbloqueados (ex.: 'estado:leak', 'ameaca:nmais1', 'carta:python')
-  historico: [],
+  perfil: { nome: '' },
+  config: { tutorialVisto: false, tema: '', som: true },
+  campanha: null, // estado da campanha em andamento (ver campanha.js)
+  desbloqueios: [], // itens da loja comprados (permanentes entre campanhas)
+  moedasBanco: 0, // moedas acumuladas entre campanhas
+  concluidas: [], // resumo de campanhas encerradas
 });
 
 let estado = carregar();
 
-function carregar() {
+function carregar () {
   try {
     const bruto = localStorage.getItem(CHAVE);
     if (!bruto) return padrao();
     const d = JSON.parse(bruto);
     const p = padrao();
-    const s = { ...p, ...d, perfil: { ...p.perfil, ...d.perfil }, config: { ...p.config, ...d.config } };
-    s.colecao = (s.colecao || []).filter((id) => cartaPorId[id]);
-    s.deck = (s.deck || []).filter((id) => s.colecao.includes(id));
-    if (s.deck.length !== TAMANHO_DECK) s.deck = [...deckInicial];
-    return s;
+    return { ...p, ...d, perfil: { ...p.perfil, ...d.perfil }, config: { ...p.config, ...d.config } };
   } catch {
     return padrao();
   }
 }
 
-export function salvar() {
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify(estado));
-  } catch (e) {
-    console.warn('Não foi possível salvar o progresso', e);
-  }
+export function salvar () {
+  try { localStorage.setItem(CHAVE, JSON.stringify(estado)) } catch (e) { console.warn('Não foi possível salvar', e) }
 }
 
-export const dados = () => estado;
+export const dados = () => estado
 
-export function atualizar(fn) {
-  fn(estado);
-  salvar();
-}
+export function atualizar (fn) { fn(estado); salvar() }
 
-export function desbloquearConceitos(chaves) {
-  const novos = chaves.filter((k) => !estado.diario.includes(k));
-  if (novos.length) {
-    estado.diario.push(...novos);
-    salvar();
-  }
-  return novos;
-}
-
-export function registrarPartida(resumo, recompensas = []) {
-  const m = (estado.missoes[resumo.missao] ||= { vitorias: 0, derrotas: 0, estrelas: 0, melhorPrecisao: 0 });
-  if (resumo.resultado === 'vitoria') {
-    m.vitorias++;
-    m.estrelas = Math.max(m.estrelas, resumo.estrelas);
-    m.melhorPrecisao = Math.max(m.melhorPrecisao, resumo.precisao);
-  } else m.derrotas++;
-  const novasCartas = [];
-  if (resumo.resultado === 'vitoria')
-    for (const id of recompensas)
-      if (!estado.colecao.includes(id)) {
-        estado.colecao.push(id);
-        novasCartas.push(id);
-      }
-  const novosConceitos = [
-    ...resumo.conceitos,
-    ...resumo.cartas.map((id) => 'carta:' + id),
-    ...novasCartas.map((id) => 'carta:' + id),
-  ].filter((k, i, a) => a.indexOf(k) === i && !estado.diario.includes(k));
-  estado.diario.push(...novosConceitos);
-  estado.historico.unshift({ ...resumo, novosConceitos: novosConceitos.length, novasCartas });
-  estado.historico = estado.historico.slice(0, MAX_HISTORICO);
-  salvar();
-  return { novasCartas, novosConceitos };
-}
-
-export function zerarProgresso() {
-  const nome = estado.perfil.nome;
-  estado = padrao();
-  estado.perfil.nome = nome;
-  estado.config.onboarding = true;
-  salvar();
+export function zerarTudo () {
+  const nome = estado.perfil.nome
+  estado = padrao()
+  estado.perfil.nome = nome
+  salvar()
 }
 
 /* ---------------- Foto do jogador ---------------- */

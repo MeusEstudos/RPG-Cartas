@@ -3,32 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RPG das Linguagens de Programação · Arte &amp; Tecnologia</title>
-  <meta name="description" content="RPG de cartas educativo e offline em que linguagens de programação são personagens e as batalhas são problemas reais de engenharia: picos de tráfego, vazamentos de memória, ataques de injeção e sistemas legados.">
-  <meta name="theme-color" content="#07080c">
+  <title>Protocolo Produção: Arquitetos do Caos · RPG de Cartas</title>
+  <meta name="description" content="RPG de cartas cyberpunk, educativo e offline: monte um squad de 12 linguagens e ferramentas, enfrente 6 frentes de batalha reais e mantenha o sistema no ar do MVP à escala global.">
+  <meta name="theme-color" content="#05070d">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://meusestudos.github.io/RPG-Cartas/">
 
   <!-- Compartilhamento (Open Graph / WhatsApp / LinkedIn / Discord) -->
-  <meta property="og:title" content="RPG das Linguagens de Programação">
-  <meta property="og:description" content="Linguagens viram personagens e as batalhas são problemas reais de engenharia. Aprender. Entender. Resolver. Um jogo de cartas educativo, offline, da Arte & Tecnologia.">
+  <meta property="og:title" content="Protocolo Produção: Arquitetos do Caos">
+  <meta property="og:description" content="RPG de cartas cyberpunk sobre engenharia de software real. Monte seu squad de 12 cartas, sobreviva às 6 frentes e mantenha o sistema no ar. Jogue offline, no celular ou no computador.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Arte & Tecnologia">
+  <meta property="og:site_name" content="Protocolo Produção">
   <meta property="og:url" content="https://meusestudos.github.io/RPG-Cartas/">
-  <meta property="og:image" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=1">
-  <meta property="og:image:secure_url" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=1">
+  <meta property="og:image" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="RPG das Linguagens de Programação: cartas de Python, JavaScript e Rust sobre fundo noturno com um & de partículas de luz.">
+  <meta property="og:image:alt" content="Protocolo Produção: Arquitetos do Caos. Cartas de Python, JavaScript, TypeScript e Java sobre o mapa neon de uma megacidade cyberpunk.">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RPG das Linguagens de Programação">
-  <meta name="twitter:description" content="Linguagens viram personagens e as batalhas são problemas reais de engenharia. Um jogo de cartas educativo e offline.">
-  <meta name="twitter:image" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=1">
-  <meta name="twitter:image:alt" content="RPG das Linguagens de Programação: cartas de linguagens sobre fundo noturno com um & de partículas de luz.">
+  <meta name="twitter:title" content="Protocolo Produção: Arquitetos do Caos">
+  <meta name="twitter:description" content="RPG de cartas cyberpunk sobre engenharia de software real. 12 cartas, 6 frentes, 3 fichas de hot-swap.">
+  <meta name="twitter:image" content="https://meusestudos.github.io/RPG-Cartas/assets/thumbnail.jpg?v=2">
+  <meta name="twitter:image:alt" content="Cartas de linguagens de programação sobre o mapa neon de uma megacidade cyberpunk.">
 
   <!-- Ícones -->
   <link rel="icon" href="./favicon.ico" sizes="48x48">
@@ -42,35 +42,62 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="RPG Linguagens">
+  <meta name="apple-mobile-web-app-title" content="Protocolo">
 
+  <link rel="preload" href="./fontes/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fontes/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fontes/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fontes/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/tabuleiro.jpg" as="image">
   <link rel="stylesheet" href="./css/estilo.css">
   <link rel="modulepreload" href="./js/app.js">
 </head>
 <body>
   <a class="pular" href="#palco">Pular para o conteúdo</a>
-  <div class="ruido" aria-hidden="true"></div>
 
-  <header class="topo">
-    <a class="marca" href="#/inicio" aria-label="RPG das Linguagens, voltar ao início">
-      <span class="marca__a">rpg</span><span class="marca__e">&amp;</span><span class="marca__t">lp</span>
+  <!-- Camadas do cenário: mapa da megacidade, grade de dados, scanlines e radar -->
+  <div class="cena" aria-hidden="true">
+    <div class="cena__mapa"></div>
+    <div class="cena__grade"></div>
+    <div class="cena__radar"></div>
+    <div class="cena__scan"></div>
+  </div>
+
+  <header class="hud">
+    <a class="marca" href="#/inicio" aria-label="Protocolo Produção, voltar ao início">
+      <svg class="marca__icone" viewBox="0 0 64 64" aria-hidden="true"><use href="#hexa"/></svg>
+      <span class="marca__texto"><b>PROTOCOLO</b><i>//produção</i></span>
     </a>
+    <div class="hud__status" id="hud-status" aria-live="polite"></div>
     <nav class="menu" aria-label="Seções do jogo">
-      <a href="#/missoes" data-rota="missoes" data-n="02"><span class="menu__ico" aria-hidden="true">⚔</span><span>Missões</span></a>
-      <a href="#/cartas" data-rota="cartas" data-n="03"><span class="menu__ico" aria-hidden="true">▤</span><span>Cartas</span></a>
-      <a href="#/diario" data-rota="diario" data-n="04"><span class="menu__ico" aria-hidden="true">✎</span><span>Diário</span></a>
-      <a href="#/perfil" data-rota="perfil" data-n="01" class="menu__perfil" data-perfil-mini><span>Perfil</span></a>
+      <a href="#/mapa" data-rota="mapa">Mapa</a>
+      <a href="#/guia" data-rota="guia">Guia de Campo</a>
+      <a href="#/taberna" data-rota="taberna">Taberna</a>
+      <a href="#/arquivo" data-rota="arquivo">Arquivo</a>
     </nav>
+    <button class="operador" id="operador" type="button" aria-label="Operador e configurações"></button>
   </header>
 
-  <main id="palco" tabindex="-1">
-    <noscript><p class="noscript">Este jogo precisa de JavaScript ativado para funcionar.</p></noscript>
-  </main>
+  <main id="palco" class="palco" tabindex="-1"></main>
 
-  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <nav class="barra" aria-label="Navegação principal">
+    <a href="#/mapa" data-rota="mapa"><span aria-hidden="true">⌖</span>Mapa</a>
+    <a href="#/guia" data-rota="guia"><span aria-hidden="true">▤</span>Guia</a>
+    <a href="#/taberna" data-rota="taberna"><span aria-hidden="true">☕</span>Taberna</a>
+    <a href="#/arquivo" data-rota="arquivo"><span aria-hidden="true">◫</span>Arquivo</a>
+  </nav>
 
+  <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="hexa" viewBox="0 0 64 64">
+        <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M25 22 15 32l10 10M39 22l10 10-10 10M35 18l-6 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <noscript><p class="noscript">Este jogo precisa de JavaScript ativado.</p></noscript>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
