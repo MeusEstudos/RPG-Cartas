@@ -27,8 +27,8 @@
   --linha: rgba(120, 220, 255, .16);
   --linha-forte: rgba(120, 220, 255, .34);
   --texto: #e6f4ff;
-  --texto-2: #9fb3c8;
-  --texto-3: #6b7f96;
+  --texto-2: #c3d2e2;
+  --texto-3: #9db0c5;
 
   --titulo: 'Rajdhani', 'Space Grotesk', system-ui, sans-serif;
   --corpo: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -65,11 +65,11 @@ p { margin: 0 0 .8em; }
 .cena { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .cena__mapa {
   position: absolute; inset: -4%; background: url('../assets/tabuleiro.jpg') center / cover no-repeat;
-  filter: brightness(.38) saturate(1.2) blur(2px); transform: perspective(1400px) rotateX(10deg) scale(1.08);
+  filter: brightness(.3) saturate(1.1) blur(3px); transform: perspective(1400px) rotateX(10deg) scale(1.08);
   transition: filter .8s var(--suave), transform .8s var(--suave);
 }
 body[data-tela='mapa'] .cena__mapa { filter: brightness(.22) blur(6px); }
-body[data-tela='inicio'] .cena__mapa { filter: brightness(.55) saturate(1.25); transform: perspective(1400px) rotateX(16deg) scale(1.12); animation: deriva 40s ease-in-out infinite alternate; }
+body[data-tela='inicio'] .cena__mapa { filter: brightness(.4) saturate(1.15) blur(1.5px); transform: perspective(1400px) rotateX(16deg) scale(1.12); animation: deriva 40s ease-in-out infinite alternate; }
 @keyframes deriva { to { transform: perspective(1400px) rotateX(16deg) scale(1.18) translate(-1.5%, 1%); } }
 .cena__grade {
   position: absolute; inset: 0;
@@ -528,3 +528,33 @@ button.carta:hover, .carta--interativa:hover { transform: translateY(-6px); box-
   .certificado { width: 297mm; height: 210mm; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
 }
 .carta--mini.carta--estreia::before { content: 'NOVA'; }
+
+/* ---------- Contraste e legibilidade ----------
+   Textos que ficam sobre o mapa da megacidade ganham sombra escura e um véu
+   atrás do bloco do início, para que os rótulos da imagem não "briguem" com
+   o texto. Meta: WCAG AA (4,5:1 texto normal, 3:1 títulos grandes). */
+.cena::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5, 7, 13, .35), rgba(5, 7, 13, .15) 40%, rgba(5, 7, 13, .45)); }
+body[data-tela='inicio'] .cena::after { background: linear-gradient(90deg, rgba(5, 7, 13, .9) 0%, rgba(5, 7, 13, .78) 45%, rgba(5, 7, 13, .35) 75%, rgba(5, 7, 13, .2) 100%); }
+.rotulo, .lead, .titulo-tela, .inicio__titulo .t1, .campo-nome span, .secao > h2, .nota-dados, .trancado, .regra-squad {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 10px rgba(0, 0, 0, .7);
+}
+.rotulo { font-size: 12px; letter-spacing: .16em; }
+.lead { color: #dbe7f3; }
+.inicio__titulo .t2 { text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 2px 8px rgba(0, 0, 0, .8), 0 0 16px rgba(34, 230, 255, .35); }
+.titulo-tela em { text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 14px rgba(34, 230, 255, .35); }
+.campo-nome span { color: var(--texto); }
+.nota-dados { background: rgba(3, 6, 12, .72); border-radius: 0 8px 8px 0; padding: 8px 12px; color: var(--texto); }
+.botao--fantasma { --c: var(--texto); border-color: var(--linha-forte); background: rgba(3, 6, 12, .78); }
+.botao--mini { font-size: 13px; }
+.filtro { background: rgba(3, 6, 12, .82); color: var(--texto); border-color: var(--linha-forte); }
+.regra { background: rgba(3, 6, 12, .72); }
+.regra span { color: var(--texto); }
+.lista-aprendizado article, .item { background: rgba(3, 6, 12, .78); }
+.stats { font-size: 10px; }
+.carta__deck { color: var(--texto); background: rgba(0, 0, 0, .78); }
+@media (max-width: 860px) {
+  body[data-tela='inicio'] .cena::after { background: linear-gradient(180deg, rgba(5, 7, 13, .82), rgba(5, 7, 13, .7) 60%, rgba(5, 7, 13, .5)); }
+}
+.carta__num { color: color-mix(in srgb, var(--cor) 50%, #fff); background: rgba(0, 0, 0, .85); }
+.carta__nome { text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 10px rgba(0, 0, 0, .8), 0 0 14px color-mix(in srgb, var(--cor) 45%, transparent); }
+.carta__titulo { color: color-mix(in srgb, var(--cor) 60%, #fff); text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 8px rgba(0, 0, 0, .8); }

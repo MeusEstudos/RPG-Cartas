@@ -1,6 +1,6 @@
 /* Service worker: o jogo inteiro fica em cache no primeiro acesso e funciona
    sem internet. Caminhos relativos ao escopo (funciona em /RPG-Cartas/). */
-const VERSAO = 'rpg-cartas-v3';
+const VERSAO = 'rpg-cartas-v4';
 const ARQUIVOS = [
   './',
   './index.html',
