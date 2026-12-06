@@ -5,7 +5,7 @@
    Manutenção: sempre que mudar qualquer arquivo publicado, aumente VERSAO
    (rpg-cartas-vN) para que quem já instalou receba a atualização. Ao criar,
    renomear ou apagar um arquivo, atualize também a lista ARQUIVOS. */
-const VERSAO = 'rpg-cartas-v6';
+const VERSAO = 'rpg-cartas-v7';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -36,6 +36,7 @@ const ARQUIVOS = [
   './assets/icones/icon-512.png',
   './assets/icones/icon-maskable-192.png',
   './assets/icones/icon-maskable-512.png',
+  './assets/selos/licenca-cc-by-nc-sa-4.0.svg',
   './assets/tabuleiro.jpg',
   './assets/thumbnail.jpg',
   './assets/personagens/ai.jpg',

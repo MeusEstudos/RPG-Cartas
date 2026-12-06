@@ -68,7 +68,7 @@ O jogo não tem servidor, conta nem login: **tudo o que você cadastra fica só 
 | :--- | :--- | :--- |
 | Nome do operador, campanha (squad, frente, fichas, histórico), moedas, desbloqueios e tema | `localStorage` | `rpg-cartas:v2` |
 | Foto do operador (já recortada em 600×450) | `IndexedDB` (banco `rpg-cartas`, loja `midia`); se indisponível, `localStorage` | `foto` / `rpg-cartas:foto` |
-| Arquivos do jogo para uso offline (nenhum dado pessoal) | Cache do service worker | `rpg-cartas-v6` |
+| Arquivos do jogo para uso offline (nenhum dado pessoal) | Cache do service worker | `rpg-cartas-v7` |
 
 O certificado em PNG só é salvo onde você escolher ao baixar.
 
@@ -115,6 +115,7 @@ assets/personagens/     52 retratos (48 cartas + C#, C++, PHP, Rust), 400 px de 
 assets/tabuleiro.jpg    mapa da megacidade (fundo e mapa da campanha)
 assets/icones/          favicon.svg (fonte dos ícones), PNGs de favicon e ícones do PWA
 assets/thumbnail.jpg    imagem de compartilhamento 1200×630
+assets/selos/           selo local da licença (usado no rodapé, funciona offline)
 fontes/                 Rajdhani, Space Grotesk e JetBrains Mono (woff2 locais, licença OFL)
 ferramentas/            scripts de manutenção (não são carregados pelo jogo)
 ```
@@ -156,7 +157,7 @@ O resultado é limitado a 0–100 e vence se for maior ou igual ao limiar da fre
 
 **Cores e fontes:** variáveis em `:root` no início do `css/estilo.css`. As fontes são arquivos locais em `fontes/` declarados com `@font-face`. O bloco "Contraste e legibilidade", no fim do CSS, reforça a leitura dos textos sobre o mapa.
 
-**Rodapé:** fica no fim do `index.html` (`<footer class="rodape">`, com autoria e licença), estilizado em `.rodape` no `estilo.css`.
+**Rodapé:** fica no fim do `index.html` (`<footer class="rodape">`, com o selo da licença em `assets/selos/`, autoria e link da licença), estilizado em `.rodape` no `estilo.css`.
 
 **Regenerar os retratos** a partir das 12 artes originais (não ficam no repositório): `python3 ferramentas/recortar-retratos.py <pasta-com-1.jpg-a-12.jpg>`. Confira `folha.jpg` antes de publicar.
 
@@ -166,7 +167,7 @@ O resultado é limitado a 0–100 e vence se for maior ou igual ao limiar da fre
 
 As ferramentas em Node precisam de Node 18+ e Playwright com Chromium (`npm i -D playwright && npx playwright install chromium`); as em Python, de Pillow (`pip install pillow`).
 
-**Sempre que publicar uma mudança:** aumente `VERSAO` no `sw.js` (por exemplo, `rpg-cartas-v6` → `rpg-cartas-v7`) para que quem já instalou receba a versão nova.
+**Sempre que publicar uma mudança:** aumente `VERSAO` no `sw.js` (por exemplo, `rpg-cartas-v7` → `rpg-cartas-v8`) para que quem já instalou receba a versão nova.
 
 ## Compartilhamento (thumbnail e meta tags)
 
