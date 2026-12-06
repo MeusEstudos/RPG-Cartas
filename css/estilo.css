@@ -137,6 +137,7 @@ body[data-tela='inicio'] .cena__mapa { filter: brightness(.4) saturate(1.15) blu
 .rodape { padding: 14px 16px calc(14px + var(--barra-a) + var(--seguro-b)); text-align: center; border-top: 1px solid var(--linha); background: rgba(5, 7, 13, .82); }
 .rodape p { margin: 0; font: 400 12.5px var(--mono); color: var(--texto); letter-spacing: .02em; }
 .rodape a { color: var(--destaque); text-underline-offset: 3px; }
+.rodape__licenca { margin-top: 4px !important; font-size: 11.5px !important; color: var(--texto-2) !important; }
 .tela { max-width: 1320px; margin: 0 auto; animation: entrar .5s var(--suave); }
 .tela--larga { max-width: 1600px; }
 @keyframes entrar { from { opacity: 0; transform: translateY(10px); } }

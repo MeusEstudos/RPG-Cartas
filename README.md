@@ -2,6 +2,8 @@
 
 # Protocolo Produção: Arquitetos do Caos
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 RPG de cartas **cyberpunk, educativo e single-player** sobre engenharia de software real. Você monta um *Squad de Engenharia* com 12 das 48 cartas (linguagens, frameworks, infraestrutura e práticas de equipe) e, guiado por um **Mestre narrador**, precisa manter o sistema no ar ao longo de **6 Frentes de Batalha**, do MVP de 48 horas ao ecossistema global.
 
 É um **PWA 100% offline**: funciona no celular e no computador, pode ser instalado como app e não precisa de servidor, conta ou internet depois do primeiro acesso.
@@ -9,7 +11,7 @@ RPG de cartas **cyberpunk, educativo e single-player** sobre engenharia de softw
 - **Jogar:** https://meusestudos.github.io/RPG-LP-Cartas/
 - **Repositório:** https://github.com/MeusEstudos/RPG-LP-Cartas
 
-Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026
+© 2026 [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/). Licenciado sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): uso não comercial, com créditos e mesma licença nas adaptações (detalhes em [Licença](#licença)).
 
 > **Nota:** este jogo foi desenvolvido com o apoio de inteligência artificial, a partir da especificação de Marina Micas Jardim (conceito, regras, roteiro das frentes, catálogo das cartas e direção de arte).
 
@@ -27,7 +29,7 @@ Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/i
 8. [Manutenção manual: receitas](#manutenção-manual-receitas)
 9. [Compartilhamento (thumbnail e meta tags)](#compartilhamento-thumbnail-e-meta-tags)
 10. [Publicação no GitHub Pages](#publicação-no-github-pages)
-11. [Créditos e licenças](#créditos-e-licenças)
+11. [Licença](#licença)
 
 ---
 
@@ -66,7 +68,7 @@ O jogo não tem servidor, conta nem login: **tudo o que você cadastra fica só 
 | :--- | :--- | :--- |
 | Nome do operador, campanha (squad, frente, fichas, histórico), moedas, desbloqueios e tema | `localStorage` | `rpg-cartas:v2` |
 | Foto do operador (já recortada em 600×450) | `IndexedDB` (banco `rpg-cartas`, loja `midia`); se indisponível, `localStorage` | `foto` / `rpg-cartas:foto` |
-| Arquivos do jogo para uso offline (nenhum dado pessoal) | Cache do service worker | `rpg-cartas-v5` |
+| Arquivos do jogo para uso offline (nenhum dado pessoal) | Cache do service worker | `rpg-cartas-v6` |
 
 O certificado em PNG só é salvo onde você escolher ao baixar.
 
@@ -154,7 +156,7 @@ O resultado é limitado a 0–100 e vence se for maior ou igual ao limiar da fre
 
 **Cores e fontes:** variáveis em `:root` no início do `css/estilo.css`. As fontes são arquivos locais em `fontes/` declarados com `@font-face`. O bloco "Contraste e legibilidade", no fim do CSS, reforça a leitura dos textos sobre o mapa.
 
-**Rodapé:** fica no fim do `index.html` (`<footer class="rodape">`), estilizado em `.rodape` no `estilo.css`.
+**Rodapé:** fica no fim do `index.html` (`<footer class="rodape">`, com autoria e licença), estilizado em `.rodape` no `estilo.css`.
 
 **Regenerar os retratos** a partir das 12 artes originais (não ficam no repositório): `python3 ferramentas/recortar-retratos.py <pasta-com-1.jpg-a-12.jpg>`. Confira `folha.jpg` antes de publicar.
 
@@ -164,7 +166,7 @@ O resultado é limitado a 0–100 e vence se for maior ou igual ao limiar da fre
 
 As ferramentas em Node precisam de Node 18+ e Playwright com Chromium (`npm i -D playwright && npx playwright install chromium`); as em Python, de Pillow (`pip install pillow`).
 
-**Sempre que publicar uma mudança:** aumente `VERSAO` no `sw.js` (por exemplo, `rpg-cartas-v5` → `rpg-cartas-v6`) para que quem já instalou receba a versão nova.
+**Sempre que publicar uma mudança:** aumente `VERSAO` no `sw.js` (por exemplo, `rpg-cartas-v6` → `rpg-cartas-v7`) para que quem já instalou receba a versão nova.
 
 ## Compartilhamento (thumbnail e meta tags)
 
@@ -179,11 +181,23 @@ As meta tags Open Graph e Twitter ficam no `<head>` do `index.html` e apontam pa
 
 O site é estático e roda no GitHub Pages a partir da raiz da branch `main` (Settings → Pages → Deploy from a branch → `main` / `/ (root)`). Todos os caminhos internos são relativos, então funciona em qualquer subpasta. Depois de um push, o Pages leva cerca de 1 minuto para atualizar.
 
-## Créditos e licenças
+## Licença
 
-Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026.
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Copyright © 2026 Marina Micas Jardim | marinamicas
+
+Este projeto está licenciado sob a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+
+O que você pode e deve fazer:
+
+- ✅ **Compartilhar e adaptar:** você pode copiar, redistribuir e criar modificações a partir deste código.
+- 📌 **Dar os devidos créditos:** é obrigatório atribuir a autoria original a Marina Micas Jardim | marinamicas, indicar se foram feitas alterações e incluir um link para este repositório original: https://github.com/MeusEstudos/RPG-LP-Cartas.
+- 🚫 **Uso não comercial:** você não pode usar este material ou suas modificações para fins comerciais.
+- 🔄 **Compartilha igual (ShareAlike):** se você modificar ou criar algo baseado neste código, deverá distribuir a sua contribuição sob esta mesma licença.
+
+Para mais detalhes, consulte o arquivo [LICENSE](./LICENSE) ou acesse o [texto oficial da licença](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+
+Exceção: as fontes Rajdhani, Space Grotesk e JetBrains Mono são de seus autores e seguem a SIL Open Font License (arquivos `fontes/OFL-*.txt`).
 
 Desenvolvido com o apoio de inteligência artificial, a partir da especificação da autora.
-
-- Código, textos, imagens e demais materiais: todos os direitos reservados, sem permissão de cópia, modificação ou redistribuição sem autorização por escrito (ver [`LICENSE`](LICENSE)).
-- Fontes Rajdhani, Space Grotesk e JetBrains Mono: SIL Open Font License (arquivos `fontes/OFL-*.txt`).

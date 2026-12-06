@@ -168,7 +168,7 @@ const HTML_DADOS = `
     <ul class="modal__texto" style="padding-left:1.2em;display:grid;gap:6px">
       <li><b>localStorage</b> (chave <code>rpg-cartas:v2</code>): nome do operador, campanha em andamento (squad, frente, fichas, histórico), moedas, desbloqueios e tema.</li>
       <li><b>IndexedDB</b> (banco <code>rpg-cartas</code>, loja <code>midia</code>): a foto do operador, já recortada. Se o IndexedDB não estiver disponível, ela vai para o localStorage (<code>rpg-cartas:foto</code>).</li>
-      <li><b>Cache do service worker</b> (<code>rpg-cartas-v5</code>): só os arquivos do jogo, para funcionar offline. Nenhum dado seu.</li>
+      <li><b>Cache do service worker</b> (<code>rpg-cartas-v6</code>): só os arquivos do jogo, para funcionar offline. Nenhum dado seu.</li>
       <li>O certificado em PNG só é salvo onde você escolher ao baixar.</li>
     </ul>
     <p class="modal__texto"><b>Para apagar:</b> use "Remover foto" e "Apagar todo o progresso" no botão do operador (canto superior direito), ou limpe os dados do site nas configurações do navegador. Trocar de navegador ou aparelho não leva os dados junto, e o modo anônimo apaga tudo ao fechar.</p>`
