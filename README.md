@@ -181,5 +181,5 @@ O site é estático e roda no GitHub Pages a partir da raiz da branch `main` (Se
 
 Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026.
 
-- Código: ver `LICENSE`.
+- Código, textos, imagens e demais materiais: todos os direitos reservados, sem permissão de cópia, modificação ou redistribuição sem autorização por escrito (ver [`LICENSE`](LICENSE)).
 - Fontes Rajdhani, Space Grotesk e JetBrains Mono: SIL Open Font License (arquivos `fontes/OFL-*.txt`).
