@@ -11,6 +11,8 @@ RPG de cartas **cyberpunk, educativo e single-player** sobre engenharia de softw
 
 Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026
 
+> **Nota:** este jogo foi desenvolvido com o apoio de inteligência artificial, a partir da especificação de Marina Micas Jardim (conceito, regras, roteiro das frentes, catálogo das cartas e direção de arte).
+
 ---
 
 ## Sumário
@@ -180,6 +182,8 @@ O site é estático e roda no GitHub Pages a partir da raiz da branch `main` (Se
 ## Créditos e licenças
 
 Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026.
+
+Desenvolvido com o apoio de inteligência artificial, a partir da especificação da autora.
 
 - Código, textos, imagens e demais materiais: todos os direitos reservados, sem permissão de cópia, modificação ou redistribuição sem autorização por escrito (ver [`LICENSE`](LICENSE)).
 - Fontes Rajdhani, Space Grotesk e JetBrains Mono: SIL Open Font License (arquivos `fontes/OFL-*.txt`).
