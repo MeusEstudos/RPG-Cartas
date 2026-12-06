@@ -1,4 +1,18 @@
-// Catálogo das 48 cartas — Guia Técnico de Campo (gerado a partir da especificação)
+// Catálogo das 48 cartas — Guia Técnico de Campo (textos da especificação do jogo).
+//
+// Campos de cada carta:
+//   id      identificador usado no código e no nome do retrato (assets/personagens/<id>.jpg)
+//   num     número no catálogo (1 a 48)        nome / titulo   nome e arquétipo exibidos
+//   deck    número do deck (chave de `decks`)  cor             cor neon da borda (constantes abaixo)
+//   papel   papel real no ecossistema          vence / perde   quando a carta brilha / falha
+//   sin     ids das cartas com sinergia (dão bônus quando escaladas juntas)
+//   st      atributos exibidos [VEL, ROB, ESC, PRE] de 0 a 99 (só informativos; não entram no cálculo)
+//
+// Para adicionar uma carta: inclua o objeto aqui, coloque o retrato em assets/personagens,
+// adicione o retrato à lista ARQUIVOS do sw.js e, se quiser, cite a carta nos grupos/armadilhas
+// de js/dados/frentes.js e uma fala em js/dados/taverna.js.
+
+// Cores neon por deck: ciano, roxo, âmbar, laranja, verde, azul, amarelo, magenta, vermelho
 const C='#22e6ff', R='#b04dff', A='#ffae2b', L='#ff6a2b', V='#3dffa2', Z='#4d8dff', Y='#ffe14d', M='#ff4dc4', K='#ff3b5c'
 export const decks = {
  "1": "Linguagens Fundamentais e Tipagem",
@@ -65,8 +79,8 @@ export const cartas = [
   {"id": "seguranca", "num": 47, "nome": "Segurança / LGPD", "titulo": "Guardiã da Privacidade", "deck": 10, "papel": "Governança de proteção de dados pessoais, controle de acesso, criptografia e conformidade legal.", "vence": "Sistemas que lidam com dados médicos, financeiros ou cadastrais sujeitos a auditoria e lei.", "perde": "Travar totalmente o fluxo do usuário por excesso de burocracia sem proteção técnica real.", "sin": ["cybersec", "sql", "cobol"], "st": [45, 95, 70, 92], "cor": V},
   {"id": "codereview", "num": 48, "nome": "Code Review / Post-Mortem", "titulo": "Estrategista de Resiliência", "deck": 11, "papel": "Prática de revisão colaborativa de código e análise sem culpa após falhas em produção.", "vence": "Elevar o nível técnico coletivo, evitar falhas repetidas e transformar crises em melhoria estrutural.", "perde": "Virar burocracia punitiva que atrasa entregas simples ou busca culpados em vez de causas raiz.", "sin": ["git", "scrum", "observabilidade"], "st": [55, 92, 75, 90], "cor": K},
 ]
-export const TAM_SQUAD = 12
-export const POR_FRENTE = 4
+export const TAM_SQUAD = 12 // cartas escolhidas no draft
+export const POR_FRENTE = 4 // cartas escaladas em cada frente
 const _mapa = new Map(cartas.map(c => [c.id, c]))
 export const cartaPorId = id => _mapa.get(id)
 export const imgCarta = id => `./assets/personagens/${id}.jpg`

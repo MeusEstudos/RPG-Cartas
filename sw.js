@@ -1,6 +1,11 @@
 /* Service worker: o jogo inteiro fica em cache no primeiro acesso e funciona
-   sem internet. Caminhos relativos ao escopo (funciona em /RPG-Cartas/). */
-const VERSAO = 'rpg-cartas-v4';
+   sem internet. Os caminhos são relativos ao escopo, então o jogo funciona em
+   qualquer subpasta do GitHub Pages (hoje /RPG-LP-Cartas/).
+
+   Manutenção: sempre que mudar qualquer arquivo publicado, aumente VERSAO
+   (rpg-cartas-vN) para que quem já instalou receba a atualização. Ao criar,
+   renomear ou apagar um arquivo, atualize também a lista ARQUIVOS. */
+const VERSAO = 'rpg-cartas-v5';
 const ARQUIVOS = [
   './',
   './index.html',

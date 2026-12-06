@@ -1,4 +1,6 @@
-// Certificado ilustrativo: versão HTML (para imprimir/PDF) e PNG desenhado em canvas.
+// Certificado ilustrativo em PNG, desenhado num canvas de 2000×1414 (proporção A4 deitada).
+// A versão em HTML, usada para imprimir/salvar em PDF, fica na tela "certificado" de app.js.
+// gerarPNG recebe { nome, foto, patente, resumo, conquistas, fortes, melhorar, data, id }.
 
 const W = 2000; const H = 1414
 

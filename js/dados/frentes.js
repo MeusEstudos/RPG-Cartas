@@ -1,5 +1,17 @@
 // As 6 Frentes de Batalha. Cada frente define grupos de requisitos (o que o problema exige),
 // armadilhas (o que piora o sistema) e textos do Mestre. Nada disso é mostrado antes do deploy.
+//
+// Estrutura de uma frente:
+//   pos         posição do marcador no mapa, em % [x, y] da imagem assets/tabuleiro.jpg
+//   cenario / fala / metricas   briefing mostrado no mapa e no console
+//   grupos      requisitos: se nenhuma carta de `cartas` for escalada, a estabilidade perde `peso`
+//               (ok = log quando coberto, falha = explicação do Mestre quando descoberto)
+//   armadilhas  cada carta listada em `cartas` tira `dano`; com `seNao`, só vale se nenhuma
+//               daquelas cartas estiver em campo. {carta} no texto vira o nome da carta.
+//   limiar      estabilidade mínima própria (senão vale LIMIAR_PADRAO)
+//   aprende / importa           Mapa de Aprendizado exibido ao vencer
+//
+// Ao mudar pesos, danos ou limiares, rode ferramentas/verificar-balanceamento.mjs.
 
 export const LIMIAR_PADRAO = 40
 

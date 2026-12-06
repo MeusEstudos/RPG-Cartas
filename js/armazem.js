@@ -42,7 +42,7 @@ export function zerarTudo () {
   salvar()
 }
 
-/* ---------------- Foto do jogador ---------------- */
+/* ---------------- Foto do operador (IndexedDB, com localStorage de reserva) ---------------- */
 const DB = 'rpg-cartas';
 const LOJA = 'midia';
 const CHAVE_FOTO_LS = 'rpg-cartas:foto';

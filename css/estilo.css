@@ -131,7 +131,12 @@ body[data-tela='inicio'] .cena__mapa { filter: brightness(.4) saturate(1.15) blu
 .barra { display: none; }
 
 /* ---------- Palco e telas ---------- */
-.palco { position: relative; min-height: calc(100dvh - var(--hud-a)); padding: clamp(16px, 2.6vw, 34px) clamp(14px, 2.6vw, 36px) calc(36px + var(--barra-a) + var(--seguro-b)); outline: none; }
+.palco { position: relative; min-height: calc(100dvh - var(--hud-a) - 52px); padding: clamp(16px, 2.6vw, 34px) clamp(14px, 2.6vw, 36px) 24px; outline: none; }
+
+/* Rodapé com os direitos autorais; no celular fica acima da barra de navegação inferior */
+.rodape { padding: 14px 16px calc(14px + var(--barra-a) + var(--seguro-b)); text-align: center; border-top: 1px solid var(--linha); background: rgba(5, 7, 13, .82); }
+.rodape p { margin: 0; font: 400 12.5px var(--mono); color: var(--texto); letter-spacing: .02em; }
+.rodape a { color: var(--destaque); text-underline-offset: 3px; }
 .tela { max-width: 1320px; margin: 0 auto; animation: entrar .5s var(--suave); }
 .tela--larga { max-width: 1600px; }
 @keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
@@ -522,7 +527,7 @@ button.carta:hover, .carta--interativa:hover { transform: translateY(-6px); box-
 @media print {
   @page { size: A4 landscape; margin: 0; }
   body { background: #04070e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cena, .hud, .barra, .avisos, .nao-imprimir, .pular { display: none !important; }
+  .cena, .hud, .barra, .avisos, .nao-imprimir, .pular, .rodape { display: none !important; }
   .palco { padding: 0; min-height: 0; }
   .tela { max-width: none; animation: none; }
   .certificado { width: 297mm; height: 210mm; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; }

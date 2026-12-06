@@ -2,12 +2,16 @@
 import { cartaPorId, TAM_SQUAD, POR_FRENTE } from './dados/cartas.js'
 import { frentes, LIMIAR_PADRAO } from './dados/frentes.js'
 
-export const FICHAS_INICIAIS = 3
-export const PENALIDADE_NEUTRA = 3
-export const BONUS_REDUNDANCIA = 5
-export const BONUS_SINERGIA = 3
-export const TETO_SINERGIA = 9
+// Regras numéricas. A estabilidade começa em 100 e cada deploy aplica, nesta ordem:
+// requisitos descobertos (−peso), armadilhas (−dano), cartas ociosas, redundância e sinergias.
+export const FICHAS_INICIAIS = 3 // fichas de hot-swap da campanha inteira
+export const PENALIDADE_NEUTRA = 3 // carta que não resolve nem atrapalha a frente
+export const BONUS_REDUNDANCIA = 5 // duas ou mais cartas cobrindo o mesmo requisito
+export const BONUS_SINERGIA = 3 // por par de cartas com sinergia em campo
+export const TETO_SINERGIA = 9 // limite do bônus de sinergia por deploy
 
+// Estado salvo em localStorage (dados().campanha). `batalha` guarda a frente em andamento:
+// formação, fase (escalando | executando | falha | vitoria), tentativas, trocas e resultado.
 export function novaCampanha (nome) {
   return {
     versao: 2, nome: nome || 'Operador(a)', squad: [], fase: 'draft',
